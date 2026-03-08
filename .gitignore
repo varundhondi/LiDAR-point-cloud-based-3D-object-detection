@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Project specific
+data/raw/*
+!data/raw/sample.pcd
+data/processed/
+data/results/
+logs/*.log
+.streamlit/
+downloads/
+
+# IDEs
+.vscode/
+.idea/

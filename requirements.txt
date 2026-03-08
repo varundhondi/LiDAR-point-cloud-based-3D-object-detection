@@ -1,0 +1,9 @@
+open3d
+numpy
+scikit-learn
+pyyaml
+streamlit
+matplotlib
+pandas
+tqdm
+PyQt5

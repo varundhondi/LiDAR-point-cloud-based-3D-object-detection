@@ -1,0 +1,17 @@
+# LiDAR Detection Pipeline Configuration
+
+# Preprocessing
+voxel_size: 0.2
+
+# Segmentation (RANSAC)
+ransac_distance_threshold: 0.3
+ransac_iterations: 100
+ransac_n: 3
+
+# Clustering (DBSCAN)
+dbscan_eps: 0.5
+dbscan_min_points: 10
+
+# Detection (BBox)
+min_points: 10
+max_points: 1000
