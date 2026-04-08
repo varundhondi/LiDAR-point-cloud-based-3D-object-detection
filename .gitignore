@@ -14,6 +14,9 @@ data/results/
 logs/*.log
 .streamlit/
 downloads/
+osfstorage-archive/
+lidar_env/
+**/.ipynb_checkpoints/
 
 # IDEs
 .vscode/

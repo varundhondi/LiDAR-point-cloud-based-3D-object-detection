@@ -32,7 +32,18 @@ class DetectionPipeline:
         start_time = time.time()
 
         # 1. Load point cloud
-        pcd = o3d.io.read_point_cloud(pcd_path)
+        if pcd_path.endswith(".bin"):
+            import numpy as np
+            
+            points = np.fromfile(pcd_path, dtype=np.float32).reshape(-1, 4)
+            xyz = points[:, :3]
+
+            pcd = o3d.geometry.PointCloud()
+            pcd.points = o3d.utility.Vector3dVector(xyz)
+
+        else:
+            pcd = o3d.io.read_point_cloud(pcd_path)
+
         if not pcd.has_points():
             self.logger.error("Failed to load point cloud or file is empty.")
             return None
@@ -84,3 +95,7 @@ class DetectionPipeline:
         o3d.io.write_point_cloud(os.path.join(output_dir, "object_cloud.pcd"), results['object_cloud'])
         o3d.io.write_point_cloud(os.path.join(output_dir, "ground_cloud.pcd"), results['ground_cloud'])
         self.logger.info(f"Results saved to {output_dir}")
+        o3d.io.write_point_cloud(
+            os.path.join(output_dir, "colored_objects.pcd"),
+            results['object_cloud']
+        )
